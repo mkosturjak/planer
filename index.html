@@ -58,7 +58,7 @@ body::after{
   left:max(.9rem, env(safe-area-inset-left,0px)); right:max(.9rem, env(safe-area-inset-right,0px));
   bottom:calc(.55rem + env(safe-area-inset-bottom,0px));
   max-width:26rem; margin:0 auto;
-  display:grid; grid-template-columns:repeat(4, 1fr); padding:.3rem;
+  display:grid; grid-template-columns:repeat(3, 1fr); padding:.3rem;
   border-radius:999px;
   background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(253,250,246,.62));
   -webkit-backdrop-filter:blur(28px) saturate(140%);
@@ -80,7 +80,7 @@ body::after{
 /* klizna staklena pilula ispod odabrane kartice */
 .tab-pill{
   position:absolute; z-index:-1; top:.3rem; bottom:.3rem; left:.3rem;
-  width:calc((100% - .6rem) / 4); border-radius:999px;
+  width:calc((100% - .6rem) / 3); border-radius:999px;
   background:linear-gradient(180deg, rgba(135,88,60,.16), rgba(135,88,60,.10));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 .5px rgba(135,88,60,.18);
   transition:transform .38s cubic-bezier(.3,1.4,.5,1);
@@ -235,82 +235,6 @@ h1.big{
 .slot.filled textarea{padding-right:4.9rem}
 .clr:active{background:color-mix(in srgb, var(--danger) 18%, var(--fill)); color:var(--danger)}
 
-/* Financije */
-:root{ --inc:#2F7A47; --tip:#8A6110; --exp:#9E3A2A; }
-.seg{display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; padding:3px; margin:1rem 0 .9rem; border-radius:10px; background:var(--fill)}
-.seg button{min-height:36px; border:0; border-radius:8px; background:none; cursor:pointer; font-size:.875rem; font-weight:600; color:var(--ink)}
-.seg button[aria-selected="true"], .seg button[aria-checked="true"]{background:var(--surface); box-shadow:0 1px 3px rgba(59,42,33,.18)}
-.seg.small{margin:0 0 .75rem}
-.fsum{display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
-.fcard.zar{grid-column:1 / -1}
-.zgrid{display:grid; grid-template-columns:1fr 1fr 1.1fr; gap:.5rem; margin-top:.35rem}
-.zgrid > div{min-width:0}
-.zgrid small{display:block; font-size:.75rem; color:var(--muted); font-weight:600}
-.zgrid b{display:block; font-size:.9375rem; font-weight:700; color:var(--inc); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.zgrid .tot{border-left:.5px solid var(--rule); padding-left:.6rem}
-.zgrid .tot b{font-size:1.0625rem}
-.fcard{background:var(--surface); border-radius:var(--radius); padding:.65rem .7rem; min-width:0}
-.fcard span{display:block; font-size:.8125rem; color:var(--muted); font-weight:600}
-.fcard b{display:block; font-size:1.0625rem; font-weight:700; font-variant-numeric:tabular-nums; margin-top:.15rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.fcard small{display:block; font-size:.6875rem; color:var(--muted); margin-top:.2rem; line-height:1.3; font-variant-numeric:tabular-nums}
-#finPay{margin:.6rem 0 .75rem}
-.fcard.inc b{color:var(--inc)} .fcard.tip b{color:var(--tip)} .fcard.exp b{color:var(--exp)}
-.fcard.net{grid-column:1 / -1; background:var(--accent)} .fcard.net span{color:rgba(255,255,255,.85)} .fcard.net b{color:#fff; font-size:1.7rem}
-.fcard.net.neg{background:var(--exp)}
-.fform{background:var(--surface); border-radius:var(--radius); padding:.8rem}
-.fform .field{background:var(--bg); width:100%; min-width:0}
-.frow{display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
-.fform label{display:flex; flex-direction:column; gap:.2rem; font-size:.8125rem; color:var(--muted); min-width:0}
-.fopis{margin:.5rem 0 .75rem}
-.fform select.field{-webkit-appearance:none; appearance:none; min-height:44px; padding:.55rem .8rem; border:0; border-radius:10px; font:inherit; color:var(--ink); padding-right:2rem; background-repeat:no-repeat; background-position:right .8rem center; background-size:.65rem;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23735A4C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.mlist .bars i.c{background:var(--exp)}
-.fform .btn{width:100%}
-.mlist{list-style:none; margin:0; padding:0; background:var(--surface); border-radius:var(--radius); overflow:hidden}
-.mlist li{padding:.55rem 1rem; font-size:.875rem}
-.mlist li + li{border-top:.5px solid var(--rule)}
-.mlist .mh{display:flex; justify-content:space-between; font-weight:600}
-.mlist .mh b{font-variant-numeric:tabular-nums}
-.mlist .bars{display:grid; gap:3px; margin-top:.35rem}
-.mlist .bars i{display:block; height:6px; border-radius:3px; min-width:2px}
-.mlist .bars i.a{background:var(--inc)} .mlist .bars i.b{background:var(--exp)}
-.mlist .mz{color:var(--muted); font-size:.75rem; margin-top:.2rem; font-variant-numeric:tabular-nums}
-.flist li{gap:.6rem}
-.flist .fi{flex:1; min-width:0}
-.flist .fi small{display:block; color:var(--muted); font-size:.75rem; margin:0}
-.flist .fi span{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.flist .amt{font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
-.flist .amt.prihod{color:var(--inc)} .flist .amt.napojnica{color:var(--tip)} .flist .amt.trosak{color:var(--exp)}
-.flist button.del{min-height:36px; padding:0 .6rem; border-radius:999px; font-size:1rem; color:var(--muted)}
-.flist button.del.confirm{background:var(--exp); color:#fff; font-size:.8125rem; font-weight:700}
-
-
-.sform2{display:grid; gap:.5rem; margin-top:.6rem}
-.sform2 .field{width:100%; min-width:0}
-
-/* Izvještaji i grafovi */
-.seg.view{margin-top:.75rem}
-.stepper{display:grid; grid-template-columns:44px 1fr 44px; align-items:center; margin:-.35rem 0 .9rem; text-align:center}
-.stepper b{font-size:1.0625rem; font-weight:700}
-.stepper button{width:44px; height:44px; border-radius:50%; border:0; background:var(--surface); cursor:pointer; display:grid; place-items:center}
-.stepper button svg{width:20px; height:20px; fill:none; stroke:var(--accent); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
-.stepper button:disabled{opacity:.35; cursor:default}
-.sec.mlbl{margin-top:.25rem}
-.chart{background:var(--surface); border-radius:var(--radius); padding:.9rem}
-.chcap{margin:-.25rem 0 .5rem; font-size:.8125rem}
-.hscroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
-.hscroll svg{display:block; min-width:100%}
-.donut{display:grid; gap:.9rem}
-.donut svg{width:180px; height:180px; justify-self:center}
-.legend{list-style:none; margin:0; padding:0; display:grid; gap:.35rem; font-size:.8125rem}
-.legend li{display:grid; grid-template-columns:.7rem 1fr auto; gap:.45rem; align-items:center}
-.legend i{width:.7rem; height:.7rem; border-radius:3px}
-.legend b{font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap}
-.legend small{color:var(--muted); font-weight:400; margin-left:.25rem}
-#chStackLeg{margin-top:.8rem; grid-template-columns:1fr 1fr; column-gap:.8rem}
-#chStackLeg li{grid-template-columns:.7rem 1fr}
-.chart .empty{color:var(--muted); font-size:.875rem; margin:0}
-
 /* Usluge */
 .slist li button.go{color:var(--accent)}
 .slist li button.muted{color:var(--muted)}
@@ -450,82 +374,6 @@ h1.big{
     <p class="sub" id="vacEmpty">Nema upisanog godišnjeg.</p>
   </section>
 
-  <section id="vFin" class="hidden">
-    <h1 class="big">Financije</h1>
-    <div class="seg view" id="finView" role="tablist" aria-label="Prikaz">
-      <button data-v="unos" role="tab">Unos</button>
-      <button data-v="izv" role="tab">Izvještaji</button>
-    </div>
-    <div class="seg" id="finPeriod" role="tablist" aria-label="Razdoblje">
-      <button data-p="mj" role="tab">Mjesec</button>
-      <button data-p="god" role="tab">Godina</button>
-      <button data-p="sve" role="tab">Sve</button>
-    </div>
-    <div class="stepper" id="finStep">
-      <button id="finPrev" aria-label="Prethodno razdoblje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <b id="finStepLbl" aria-live="polite"></b>
-      <button id="finNext" aria-label="Sljedeće razdoblje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <h2 class="sec mlbl" id="finMonthLbl"></h2>
-    <div class="fsum">
-      <div class="fcard zar">
-        <span>Zarada</span>
-        <div class="zgrid">
-          <div><small>Keš</small><b id="sumKes"></b></div>
-          <div><small>Račun</small><b id="sumRac"></b></div>
-          <div class="tot"><small>Zajedno</small><b id="sumInc"></b></div>
-        </div>
-      </div>
-      <div class="fcard tip"><span>Napojnice</span><b id="sumTip"></b></div>
-      <div class="fcard exp"><span>Troškovi</span><b id="sumExp"></b></div>
-      <div class="fcard net"><span>Neto</span><b id="sumNet"></b></div>
-    </div>
-
-    <div id="finUnos">
-    <h2 class="sec">Novi unos</h2>
-    <div class="fform">
-      <div class="seg small" id="finType" role="radiogroup" aria-label="Vrsta unosa">
-        <button data-t="prihod" role="radio">Zarada</button>
-        <button data-t="napojnica" role="radio">Napojnica</button>
-        <button data-t="trosak" role="radio">Trošak</button>
-      </div>
-      <div class="frow">
-        <label>Iznos (€)<input type="text" inputmode="decimal" id="finAmt" class="field" placeholder="0,00" autocomplete="off"></label>
-        <label>Datum<input type="date" id="finDate" class="field"></label>
-      </div>
-      <div class="seg small" id="finPay" role="radiogroup" aria-label="Način plaćanja">
-        <button data-n="kes" role="radio">Keš</button>
-        <button data-n="racun" role="radio">Račun</button>
-      </div>
-      <label class="fopis hidden" id="finCatWrap">Kategorija troška<select id="finCat" class="field"></select></label>
-      <label class="fopis" id="finDescWrap">Opis<input type="text" id="finDesc" class="field" maxlength="120" placeholder="npr. usluge danas"></label>
-      <button class="btn solid" id="finAdd">Dodaj unos</button>
-      <div class="status" id="finStatus" aria-live="polite"></div>
-    </div>
-
-    <h2 class="sec">Unosi ovaj mjesec</h2>
-    <ul class="vlist flist" id="finList"></ul>
-    <p class="sub" id="finEmpty">Nema unosa ovaj mjesec.</p>
-    </div>
-
-    <div id="finIzv" class="hidden">
-      <h2 class="sec">Na što se trošilo</h2>
-      <div class="chart" id="chCats"></div>
-
-      <h2 class="sec">Zarada: keš i račun</h2>
-      <div class="chart" id="chPay"></div>
-
-      <h2 class="sec">Zarada i troškovi po mjesecima</h2>
-      <p class="sub chcap" id="chMonthsCap"></p>
-      <div class="chart"><div class="hscroll" id="chMonths"></div></div>
-
-      <h2 class="sec">Troškovi po mjesecima</h2>
-      <div class="chart"><div class="hscroll" id="chStack"></div><ul class="legend" id="chStackLeg"></ul></div>
-
-      <h2 class="sec">Mjesec po mjesec</h2>
-      <ul class="mlist" id="finMonths"></ul>
-    </div>
-  </section>
 
   <section id="vAdmin" class="hidden">
     <h1 class="big">Administracija</h1>
@@ -567,10 +415,6 @@ h1.big{
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
     <span>Godišnji</span>
   </button>
-  <button class="tab" id="tabFin" data-hash="financije">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-    <span>Financije</span>
-  </button>
   <button class="tab" id="tabAdmin" data-hash="administracija">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
     <span>Administracija</span>
@@ -579,7 +423,7 @@ h1.big{
 <script>
 (function(){
   // Verzija = datum i vrijeme izrade koda, oblik v.dM.Hm (dan, mjesec . sat, minute)
-  const APP_VERSION = "v.112.940"; // 1. 12. u 09:40
+  const APP_VERSION = "v.112.1011"; // 1. 12. u 10:11
   const KEY = "raspored-v1";
   const START = 6, END = 21;
   const DAYS = ["Nedjelja","Ponedjeljak","Utorak","Srijeda","Četvrtak","Petak","Subota"];
@@ -588,6 +432,12 @@ h1.big{
   const $ = id => document.getElementById(id);
 
   let data = load();
+  // Financije su uklonjene iz aplikacije: počisti stare lokalne podatke (u Google tablici list Financije ostaje netaknut).
+  if (data.fin || Object.keys(data.dirty || {}).some(k => k.startsWith("fin|"))){
+    delete data.fin;
+    Object.keys(data.dirty || {}).forEach(k => { if (k.startsWith("fin|")) delete data.dirty[k]; });
+    try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+  }
   let saveTimer = null, statusTimer = null;
 
   function load(){
@@ -669,19 +519,9 @@ h1.big{
     return days;
   }
   let pushing = false, pushAgain = false;
-  function mergeRemote(rows, version, vacations, services, finance){
+  function mergeRemote(rows, version, vacations, services){
     const remote = fromRows(rows);
     const dirty = data.dirty || {};
-    if (Array.isArray(finance)){
-      const map = {};
-      finance.forEach(f => { if (f && f.id) map[f.id] = normFin(f); });
-      Object.keys(dirty).forEach(k => {
-        if (!k.startsWith("fin|")) return;
-        const id = k.slice(4), local = (data.fin || []).find(f => f.id === id);
-        if (local) map[id] = local; else delete map[id];
-      });
-      data.fin = Object.values(map).filter(Boolean);
-    }
     if (Array.isArray(services) && !dirty.srv){
       data.srv = services.map(x => String(x).trim()).filter(Boolean);
     }
@@ -712,7 +552,7 @@ h1.big{
     try{
       for (let i = 0; i < 3; i++){
         const sent = Object.assign({}, data.dirty || {});
-        const out = await callSheet({action:"save", base: data.base || 0, rows: toRows(), vacations: data.vac || [], services: data.srv || [], finance: data.fin || []});
+        const out = await callSheet({action:"save", base: data.base || 0, rows: toRows(), vacations: data.vac || [], services: data.srv || []});
         if (out && out.ok){
           data.base = out.updated || data.base;
           Object.keys(sent).forEach(k => delete data.dirty[k]);
@@ -720,7 +560,7 @@ h1.big{
           break;
         }
         if (out && out.conflict){
-          mergeRemote(out.rows, out.updated, out.vacations, out.services, out.finance);
+          mergeRemote(out.rows, out.updated, out.vacations, out.services);
           refreshIfIdle();
           continue;
         }
@@ -746,12 +586,8 @@ h1.big{
       if (!data.base && !version && (data.srv || []).length){
         (data.dirty = data.dirty || {}).srv = true;
       }
-      if (!data.base && !version && (data.fin || []).length){
-        data.dirty = data.dirty || {};
-        data.fin.forEach(f => data.dirty["fin|"+f.id] = true);
-      }
       if (version > (data.base || 0)){
-        mergeRemote(out.rows, version, out.vacations, out.services, out.finance);
+        mergeRemote(out.rows, version, out.vacations, out.services);
         refreshIfIdle();
       }
       lastSync = Date.now(); setSync(true);
@@ -920,11 +756,11 @@ h1.big{
   const fullDate = d => d.getDate()+". "+MON_G[d.getMonth()]+" "+d.getFullYear()+".";
 
   function show(id){
-    ["vMonths","vMonth","vDay","vVac","vFin","vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== id));
-    const tab = id === "vVac" ? "tabVac" : id === "vFin" ? "tabFin" : id === "vAdmin" ? "tabAdmin" : "tabHome";
-    $("tabPill").style.transform = "translateX(" + (["tabHome","tabVac","tabFin","tabAdmin"].indexOf(tab) * 100) + "%)";
+    ["vMonths","vMonth","vDay","vVac","vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+    const tab = id === "vVac" ? "tabVac" : id === "vAdmin" ? "tabAdmin" : "tabHome";
+    $("tabPill").style.transform = "translateX(" + (["tabHome","tabVac","tabAdmin"].indexOf(tab) * 100) + "%)";
     if (id === "vAdmin") $("gearBtn").setAttribute("aria-current", "page"); else $("gearBtn").removeAttribute("aria-current");
-    ["tabHome","tabVac","tabFin","tabAdmin"].forEach(t => {
+    ["tabHome","tabVac","tabAdmin"].forEach(t => {
       $(t).classList.toggle("active", t === tab);
       if (t === tab) $(t).setAttribute("aria-current", "page"); else $(t).removeAttribute("aria-current");
     });
@@ -1182,259 +1018,6 @@ h1.big{
     const name = "termin-" + o.iso + ".png";
     return new File([arr], name, {type:"image/png"});
   }
-
-  /* ---- Financije ---- */
-  const FIN_TYPES = {prihod:"Zarada", napojnica:"Napojnica", trosak:"Trošak"};
-  const FIN_CATS = ["Roba i materijal", "Najam", "Režije (struja, voda, internet)", "Plaće", "Porezi i doprinosi",
-    "Oprema i alat", "Održavanje i čišćenje", "Marketing", "Knjigovodstvo i bankarske naknade", "Ostalo"];
-  const CAT_HINT = {"Roba i materijal":"npr. boje za kosu, dobavljač", "Najam":"npr. najam za prosinac",
-    "Režije (struja, voda, internet)":"npr. račun za struju", "Plaće":"npr. plaća za studeni", "Porezi i doprinosi":"npr. paušalni porez",
-    "Oprema i alat":"npr. novo sušilo", "Održavanje i čišćenje":"npr. sredstva za čišćenje", "Marketing":"npr. Instagram oglas",
-    "Knjigovodstvo i bankarske naknade":"npr. knjigovođa", "Ostalo":"opis troška"};
-  const eur = new Intl.NumberFormat("hr-HR", {style:"currency", currency:"EUR"});
-  function normFin(f){
-    const tip = FIN_TYPES[f.tip] ? f.tip : "prihod";
-    const iznos = Math.round(Number(String(f.iznos).replace(",", ".")) * 100) / 100;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(f.dt)) || !isFinite(iznos)) return null;
-    const o = {id:String(f.id), dt:String(f.dt), tip:tip, iznos:iznos, opis:String(f.opis || "")};
-    if (tip === "trosak") o.kat = String(f.kat || "").trim() || "Roba i materijal";
-    if (tip === "prihod") o.nac = f.nac === "racun" ? "racun" : "kes";
-    return o;
-  }
-  let finPeriod = "mj", finType = "prihod", finPay = "kes", finConfirm = null, finView = "unos";
-  const CAT_COLORS = {"Roba i materijal":"#87583C", "Najam":"#C2763D", "Režije (struja, voda, internet)":"#E0AE6B", "Plaće":"#7A8B4E",
-    "Porezi i doprinosi":"#4E7D74", "Oprema i alat":"#5B6E9C", "Održavanje i čišćenje":"#9C8A7D", "Marketing":"#8B2F68",
-    "Knjigovodstvo i bankarske naknade":"#B5485A", "Ostalo":"#3B2A21"};
-  const MON_S = ["Sij","Velj","Ožu","Tra","Svi","Lip","Srp","Kol","Ruj","Lis","Stu","Pro"];
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const kEur = v => Math.abs(v) >= 1000 ? (Math.round(v / 100) / 10).toLocaleString("hr-HR") + "k" : Math.round(v).toLocaleString("hr-HR");
-  const PAY = {kes:"Keš", racun:"Račun"};
-  const finSel = {y: new Date().getFullYear(), m: new Date().getMonth()};
-  function periodRange(p, sel){
-    const y = (sel || finSel).y, m = (sel || finSel).m;
-    if (p === "mj")  return [iso(new Date(y, m, 1)), iso(new Date(y, m+1, 0))];
-    if (p === "god") return [y+"-01-01", y+"-12-31"];
-    return ["0000-01-01", "9999-12-31"];
-  }
-  function finStepRender(){
-    const now = new Date(), isMj = finPeriod === "mj";
-    $("finStep").classList.toggle("hidden", finView !== "izv" || finPeriod === "sve");
-    $("finStepLbl").textContent = isMj ? MON_N[finSel.m] + " " + finSel.y : String(finSel.y);
-    const first = (data.fin || []).map(f => f.dt.slice(0, 7)).sort()[0] || iso(now).slice(0, 7);
-    const [fy, fm] = first.split("-").map(Number);
-    const cur = isMj ? finSel.y * 12 + finSel.m : finSel.y;
-    $("finNext").disabled = cur >= (isMj ? now.getFullYear() * 12 + now.getMonth() : now.getFullYear());
-    $("finPrev").disabled = cur <= (isMj ? fy * 12 + fm - 1 : fy);
-  }
-  function finStep(dir){
-    if (finPeriod === "mj"){ const d = new Date(finSel.y, finSel.m + dir, 1); finSel.y = d.getFullYear(); finSel.m = d.getMonth(); }
-    else finSel.y += dir;
-    renderFin();
-  }
-  function finMsg(m){
-    $("finStatus").textContent = m;
-    setTimeout(() => { if ($("finStatus").textContent === m) $("finStatus").textContent = ""; }, 3000);
-  }
-  function renderFin(){
-    document.querySelectorAll("#finPeriod button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.p === finPeriod)));
-    document.querySelectorAll("#finView button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === finView)));
-    $("finUnos").classList.toggle("hidden", finView !== "unos");
-    $("finIzv").classList.toggle("hidden", finView !== "izv");
-    // U unosu nema biranja razdoblja: uvijek se vidi ovaj mjesec. Razdoblje se bira samo u izvještajima.
-    $("finPeriod").classList.toggle("hidden", finView !== "izv");
-    $("finMonthLbl").classList.toggle("hidden", finView !== "unos");
-    $("finMonthLbl").textContent = MON_N[new Date().getMonth()] + " " + new Date().getFullYear();
-    document.querySelectorAll("#finType button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.t === finType)));
-    document.querySelectorAll("#finPay button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.n === finPay)));
-    $("finPay").classList.toggle("hidden", finType !== "prihod");
-    const catSel = $("finCat");
-    if (!catSel.options.length) FIN_CATS.forEach(c => catSel.append(new Option(c, c)));
-    $("finCatWrap").classList.toggle("hidden", finType !== "trosak");
-    $("finDescWrap").classList.toggle("hidden", finType === "prihod");
-    $("finDesc").placeholder = finType === "trosak" ? (CAT_HINT[catSel.value] || "opis troška") : finType === "napojnica" ? "npr. napojnice danas" : "npr. usluge danas";
-    if (!$("finDate").value) $("finDate").value = iso(new Date());
-    const [a, b] = finView === "unos" ? periodRange("mj", {y: new Date().getFullYear(), m: new Date().getMonth()}) : periodRange(finPeriod);
-    finStepRender();
-    const list = (data.fin || []).filter(f => f.dt >= a && f.dt <= b).sort((x, y) => x.dt < y.dt ? 1 : x.dt > y.dt ? -1 : 0);
-    const sum = t => list.filter(f => f.tip === t).reduce((s, f) => s + f.iznos, 0);
-    const inc = sum("prihod"), tip = sum("napojnica"), exp = sum("trosak"), net = inc + tip - exp;
-    $("sumInc").textContent = eur.format(inc); $("sumTip").textContent = eur.format(tip);
-    const incKes = list.filter(f => f.tip === "prihod" && f.nac !== "racun").reduce((s, f) => s + f.iznos, 0);
-    $("sumKes").textContent = eur.format(incKes); $("sumRac").textContent = eur.format(inc - incKes);
-    $("sumExp").textContent = eur.format(exp); $("sumNet").textContent = eur.format(net);
-    $("sumNet").parentElement.classList.toggle("neg", net < 0);
-
-    if (finView === "izv") renderReports(list, inc, incKes, exp);
-
-    const ul = $("finList"); ul.innerHTML = "";
-    list.forEach(f => {
-      const li = document.createElement("li");
-      const info = document.createElement("div"); info.className = "fi";
-      const d = parse(f.dt);
-      const sm = document.createElement("small"); sm.textContent = d.getDate() + ". " + (d.getMonth()+1) + ". · " + FIN_TYPES[f.tip] + (f.tip === "trosak" ? " · " + (f.kat || "Roba i materijal") : f.tip === "prihod" ? " · " + PAY[f.nac === "racun" ? "racun" : "kes"] : "");
-      const sp = document.createElement("span"); sp.textContent = f.opis || FIN_TYPES[f.tip];
-      info.append(sm, sp);
-      const amt = document.createElement("span"); amt.className = "amt " + f.tip;
-      amt.textContent = (f.tip === "trosak" ? "−" : "+") + eur.format(f.iznos);
-      const del = document.createElement("button"); del.className = "del" + (finConfirm === f.id ? " confirm" : "");
-      del.textContent = finConfirm === f.id ? "Sigurno?" : "×";
-      del.setAttribute("aria-label", finConfirm === f.id ? "Potvrdi brisanje unosa" : "Obriši unos " + (f.opis || FIN_TYPES[f.tip]));
-      del.onclick = () => {
-        if (finConfirm !== f.id){ finConfirm = f.id; renderFin(); setTimeout(() => { if (finConfirm === f.id){ finConfirm = null; renderFin(); } }, 4000); return; }
-        finConfirm = null;
-        data.fin = data.fin.filter(x => x.id !== f.id);
-        (data.dirty = data.dirty || {})["fin|" + f.id] = true;
-        save(); renderFin(); finMsg("Unos je obrisan.");
-      };
-      li.append(info, amt, del); ul.append(li);
-    });
-    $("finEmpty").classList.toggle("hidden", list.length > 0);
-  }
-  /* ---- Izvještaji (SVG grafovi, bez vanjskih biblioteka) ---- */
-  function donutSvg(parts, total, top, bottom){
-    const R = 60, C = 2 * Math.PI * R;
-    let off = 0, segs = "";
-    parts.forEach(p => {
-      const len = total ? p.value / total * C : 0;
-      segs += '<circle cx="80" cy="80" r="' + R + '" fill="none" stroke="' + p.color + '" stroke-width="30" stroke-dasharray="' + Math.max(0, len - 1.2) + ' ' + C + '" stroke-dashoffset="' + (-off) + '" transform="rotate(-90 80 80)"/>';
-      off += len;
-    });
-    return '<svg viewBox="0 0 160 160" role="img" aria-label="' + esc(top + " " + bottom) + '">'
-      + '<circle cx="80" cy="80" r="' + R + '" fill="none" stroke="var(--fill)" stroke-width="30"/>' + segs
-      + '<text x="80" y="75" text-anchor="middle" font-size="10" fill="var(--muted)" font-weight="600">' + esc(top) + '</text>'
-      + '<text x="80" y="92" text-anchor="middle" font-size="' + (bottom.length > 11 ? 11.5 : 13) + '" fill="var(--ink)" font-weight="700">' + esc(bottom) + '</text></svg>';
-  }
-  function legendHtml(parts, total){
-    return '<ul class="legend">' + parts.map(p => '<li><i style="background:' + p.color + '"></i><span>' + esc(p.label) + '</span><b>' + eur.format(p.value)
-      + '<small>' + (total ? Math.round(p.value / total * 100) : 0) + ' %</small></b></li>').join("") + '</ul>';
-  }
-  function chartMonths(){
-    const now = new Date(), cy = now.getFullYear(), cm = now.getMonth(), sy = finSel.y, sm = finSel.m;
-    const out = [];
-    const push = (y, m) => out.push(y + "-" + pad(m + 1));
-    if (finPeriod === "god"){ for (let m = 0; m < 12; m++) push(sy, m); return {keys: out, cap: "Godina " + sy}; }
-    if (finPeriod === "sve"){
-      const first = (data.fin || []).map(f => f.dt.slice(0, 7)).sort()[0];
-      if (first){
-        let [y, m] = first.split("-").map(Number); m--;
-        while (y < cy || (y === cy && m <= cm)){ push(y, m); m++; if (m > 11){ m = 0; y++; } }
-        return {keys: out, cap: "Svi mjeseci s unosima"};
-      }
-    }
-    for (let k = 11; k >= 0; k--){ const d = new Date(sy, sm - k, 1); push(d.getFullYear(), d.getMonth()); }
-    return {keys: out, cap: "Zadnjih 12 mjeseci"};
-  }
-  function renderReports(list, inc, incKes, exp){
-    // 1) Na što se trošilo
-    const cats = {};
-    list.filter(f => f.tip === "trosak").forEach(f => { const k = f.kat || "Roba i materijal"; cats[k] = (cats[k] || 0) + f.iznos; });
-    const cparts = Object.keys(cats).sort((a, b) => cats[b] - cats[a]).map(k => ({label: k, value: cats[k], color: CAT_COLORS[k] || "#9C8A7D"}));
-    $("chCats").innerHTML = cparts.length
-      ? '<div class="donut">' + donutSvg(cparts, exp, "Troškovi", eur.format(exp)) + legendHtml(cparts, exp) + '</div>'
-      : '<p class="empty">Nema troškova u ovom razdoblju.</p>';
-
-    // 2) Keš i račun
-    const pparts = [{label: "Keš", value: incKes, color: "#2F7A47"}, {label: "Račun", value: inc - incKes, color: "#8FB89A"}].filter(p => p.value > 0);
-    $("chPay").innerHTML = inc
-      ? '<div class="donut">' + donutSvg(pparts, inc, "Zarada", eur.format(inc)) + legendHtml(pparts, inc) + '</div>'
-      : '<p class="empty">Nema zarade u ovom razdoblju.</p>';
-
-    // 3) i 4) po mjesecima
-    const {keys, cap} = chartMonths();
-    $("chMonthsCap").textContent = cap;
-    const g = {};
-    keys.forEach(k => g[k] = {i: 0, t: 0, e: 0, c: {}});
-    (data.fin || []).forEach(f => {
-      const k = f.dt.slice(0, 7); if (!g[k]) return;
-      if (f.tip === "prihod") g[k].i += f.iznos; else if (f.tip === "napojnica") g[k].t += f.iznos;
-      else { g[k].e += f.iznos; const c = f.kat || "Roba i materijal"; g[k].c[c] = (g[k].c[c] || 0) + f.iznos; }
-    });
-    const slot = 30, L = 38, T = 12, Hh = 150, B = 24;
-    const W = Math.max(330, L + keys.length * slot + 8);
-    const max = Math.max(1, ...keys.map(k => Math.max(g[k].i + g[k].t, g[k].e)));
-    const step = Math.pow(10, Math.floor(Math.log10(max))) * (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 2 : max / Math.pow(10, Math.floor(Math.log10(max))) > 2 ? 1 : .5);
-    const top = Math.ceil(max / step) * step;
-    const y = v => T + Hh - v / top * Hh;
-    let grid = "";
-    for (let v = 0; v <= top + 1e-9; v += step){
-      grid += '<line x1="' + L + '" x2="' + (W - 4) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--rule)" stroke-width="1"/>'
-        + '<text x="' + (L - 6) + '" y="' + (y(v) + 3.5) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + kEur(v) + '</text>';
-    }
-    const xl = (k, j) => { const [yy, mm] = k.split("-").map(Number); return '<text x="' + (L + j * slot + slot / 2) + '" y="' + (T + Hh + 15) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + MON_S[mm - 1] + (mm === 1 || j === 0 ? " " + String(yy).slice(2) : "") + '</text>'; };
-    let bars = "", net = [];
-    keys.forEach((k, j) => {
-      const x0 = L + j * slot + 4, bw = (slot - 10) / 2, inV = g[k].i + g[k].t, exV = g[k].e;
-      bars += '<rect x="' + x0 + '" y="' + y(inV) + '" width="' + bw + '" height="' + (T + Hh - y(inV)) + '" rx="2" fill="#2F7A47"><title>' + esc(MON_N[+k.slice(5) - 1] + ": zarada i napojnice " + eur.format(inV)) + '</title></rect>'
-        + '<rect x="' + (x0 + bw + 2) + '" y="' + y(exV) + '" width="' + bw + '" height="' + (T + Hh - y(exV)) + '" rx="2" fill="#9E3A2A"><title>' + esc(MON_N[+k.slice(5) - 1] + ": troškovi " + eur.format(exV)) + '</title></rect>'
-        + xl(k, j);
-      net.push([L + j * slot + slot / 2, y(Math.max(0, inV - exV))]);
-    });
-    const netLine = '<polyline points="' + net.map(p => p.join(",")).join(" ") + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>'
-      + net.map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="var(--accent)"/>').join("");
-    const H = T + Hh + B;
-    const fit = keys.length <= 12;   // do 12 mjeseci graf stane na ekran, inace se lista vodoravno
-    const dims = fit ? ' style="width:100%;height:auto"' : ' width="' + W + '" height="' + H + '"';
-    $("chMonths").innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '"' + dims + ' role="img" aria-label="Zarada i troškovi po mjesecima">' + grid + bars + netLine + '</svg>'
-      + '<ul class="legend" style="margin-top:.6rem;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:1rem">'
-      + '<li><i style="background:#2F7A47"></i><span>Zarada + napojnice</span></li><li><i style="background:#9E3A2A"></i><span>Troškovi</span></li>'
-      + '<li><i style="background:var(--accent);height:3px"></i><span>Neto</span></li></ul>';
-
-    // 4) troškovi po mjesecima, po kategorijama
-    const maxE = Math.max(1, ...keys.map(k => g[k].e));
-    const stepE = Math.pow(10, Math.floor(Math.log10(maxE))) * (maxE / Math.pow(10, Math.floor(Math.log10(maxE))) > 5 ? 2 : maxE / Math.pow(10, Math.floor(Math.log10(maxE))) > 2 ? 1 : .5);
-    const topE = Math.ceil(maxE / stepE) * stepE;
-    const ye = v => T + Hh - v / topE * Hh;
-    let gridE = "", stacks = "";
-    for (let v = 0; v <= topE + 1e-9; v += stepE){
-      gridE += '<line x1="' + L + '" x2="' + (W - 4) + '" y1="' + ye(v) + '" y2="' + ye(v) + '" stroke="var(--rule)" stroke-width="1"/>'
-        + '<text x="' + (L - 6) + '" y="' + (ye(v) + 3.5) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + kEur(v) + '</text>';
-    }
-    const used = {};
-    keys.forEach((k, j) => {
-      let acc = 0;
-      FIN_CATS.forEach(c => {
-        const v = g[k].c[c]; if (!v) return; used[c] = true;
-        const y1 = ye(acc + v), h = ye(acc) - y1;
-        stacks += '<rect x="' + (L + j * slot + 6) + '" y="' + y1 + '" width="' + (slot - 12) + '" height="' + Math.max(0, h - .8) + '" fill="' + (CAT_COLORS[c] || "#9C8A7D") + '"><title>' + esc(MON_N[+k.slice(5) - 1] + ": " + c + " " + eur.format(v)) + '</title></rect>';
-        acc += v;
-      });
-      stacks += xl(k, j);
-    });
-    const anyE = Object.keys(used).length > 0;
-    $("chStack").innerHTML = anyE ? '<svg viewBox="0 0 ' + W + ' ' + H + '"' + dims + ' role="img" aria-label="Troškovi po mjesecima po kategorijama">' + gridE + stacks + '</svg>'
-      : '<p class="empty">Nema troškova u ovim mjesecima.</p>';
-    $("chStackLeg").innerHTML = FIN_CATS.filter(c => used[c]).map(c => '<li><i style="background:' + CAT_COLORS[c] + '"></i><span>' + esc(c) + '</span></li>').join("");
-    // skrolaj na najnoviji mjesec
-    ["chMonths", "chStack"].forEach(id => { const el = $(id); el.scrollLeft = el.scrollWidth; });
-
-    // 5) mjesec po mjesec (tablica)
-    const ml = $("finMonths"); ml.innerHTML = "";
-    keys.slice().reverse().filter(k => g[k].i || g[k].t || g[k].e).forEach(k => {
-      const v = g[k], n = v.i + v.t - v.e, [yy, mm] = k.split("-").map(Number);
-      const li = document.createElement("li");
-      li.innerHTML = '<div class="mh"><span>' + MON_N[mm-1] + ' ' + yy + '</span><b style="color:' + (n < 0 ? 'var(--exp)' : 'var(--ink)') + '">' + eur.format(n) + '</b></div>'
-        + '<div class="mz">Zarada ' + eur.format(v.i) + ' · Napojnice ' + eur.format(v.t) + ' · Troškovi ' + eur.format(v.e) + '</div>';
-      ml.append(li);
-    });
-    if (!ml.children.length) ml.innerHTML = '<li class="mz">Nema unosa u ovim mjesecima.</li>';
-  }
-
-  function addFin(){
-    const raw = $("finAmt").value.trim().replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
-    const iznos = Math.round(Number(raw) * 100) / 100;
-    const dt = $("finDate").value;
-    if (!raw || !isFinite(iznos) || iznos <= 0){ finMsg("Upiši ispravan iznos, npr. 25,50."); return; }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)){ finMsg("Odaberi datum."); return; }
-    const f = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), dt: dt, tip: finType, iznos: iznos, opis: finType === "prihod" ? "" : $("finDesc").value.trim()};
-    if (finType === "trosak") f.kat = $("finCat").value;
-    if (finType === "prihod") f.nac = finPay;
-    data.fin = data.fin || []; data.fin.push(f);
-    (data.dirty = data.dirty || {})["fin|" + f.id] = true;
-    save();
-    $("finAmt").value = ""; $("finDesc").value = ""; $("finDate").value = iso(new Date());
-    renderFin(); finMsg(FIN_TYPES[f.tip] + " " + eur.format(iznos) + " je dodana.".replace("dodana", f.tip === "trosak" ? "dodan" : "dodana"));
-  }
-
 
   /* ---- Usluge ---- */
   let srvEditing = null, srvConfirm = null;
@@ -1747,7 +1330,6 @@ h1.big{
     if ((m = h.match(/^#m-(\d{4}-\d{2})$/))) renderMonth(m[1]);
     else if ((m = h.match(/^#d-(\d{4}-\d{2}-\d{2})$/))) renderDay(m[1]);
     else if (h === "#godisnji"){ renderVac(); document.title = "Godišnji odmor"; show("vVac"); }
-    else if (h === "#financije"){ $("finDate").value = iso(new Date()); renderFin(); document.title = "Financije"; show("vFin"); }
     else if (h === "#administracija"){ renderSrv(); setSync(syncOk); document.title = "Administracija"; show("vAdmin"); }
     else renderMonths();
   }
@@ -1758,15 +1340,6 @@ h1.big{
   $("ver").textContent = APP_VERSION;
   $("vacAdd").onclick = addVac;
   $("srvAdd").onclick = addSrv;
-  document.querySelectorAll("#finPeriod button").forEach(b => b.onclick = () => { finPeriod = b.dataset.p; renderFin(); });
-  $("finPrev").onclick = () => finStep(-1);
-  $("finNext").onclick = () => finStep(1);
-  document.querySelectorAll("#finType button").forEach(b => b.onclick = () => { finType = b.dataset.t; renderFin(); });
-  $("finAdd").onclick = addFin;
-  document.querySelectorAll("#finPay button").forEach(b => b.onclick = () => { finPay = b.dataset.n; renderFin(); });
-  document.querySelectorAll("#finView button").forEach(b => b.onclick = () => { finView = b.dataset.v; renderFin(); });
-  $("finCat").addEventListener("change", () => { $("finDesc").placeholder = CAT_HINT[$("finCat").value] || "opis troška"; });
-  $("finAmt").addEventListener("keydown", ev => { if (ev.key === "Enter") addFin(); });
   $("srvName").addEventListener("keydown", ev => { if (ev.key === "Enter") addSrv(); });
   $("vacFrom").addEventListener("change", () => {
     const f = $("vacFrom").value;
