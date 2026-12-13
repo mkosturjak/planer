@@ -58,7 +58,7 @@ body::after{
   left:max(.9rem, env(safe-area-inset-left,0px)); right:max(.9rem, env(safe-area-inset-right,0px));
   bottom:calc(.55rem + env(safe-area-inset-bottom,0px));
   max-width:26rem; margin:0 auto;
-  display:grid; grid-template-columns:repeat(3, 1fr); padding:.3rem;
+  display:grid; grid-template-columns:repeat(4, 1fr); padding:.3rem;
   border-radius:999px;
   background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(253,250,246,.62));
   -webkit-backdrop-filter:blur(28px) saturate(140%);
@@ -80,7 +80,7 @@ body::after{
 /* klizna staklena pilula ispod odabrane kartice */
 .tab-pill{
   position:absolute; z-index:-1; top:.3rem; bottom:.3rem; left:.3rem;
-  width:calc((100% - .6rem) / 3); border-radius:999px;
+  width:calc((100% - .6rem) / 4); border-radius:999px;
   background:linear-gradient(180deg, rgba(135,88,60,.16), rgba(135,88,60,.10));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 .5px rgba(135,88,60,.18);
   transition:transform .38s cubic-bezier(.3,1.4,.5,1);
@@ -235,6 +235,19 @@ h1.big{
 .slot.filled textarea{padding-right:4.9rem}
 .clr:active{background:color-mix(in srgb, var(--danger) 18%, var(--fill)); color:var(--danger)}
 
+/* Pretraga */
+.search{position:relative; margin:.9rem 0 0}
+.search svg{position:absolute; left:.8rem; top:50%; width:18px; height:18px; margin-top:-9px; fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round; pointer-events:none}
+.search input{width:100%; min-height:44px; padding:.55rem 2.6rem .55rem 2.4rem; border:0; border-radius:12px; background:var(--fill); color:var(--ink); font:inherit; font-size:1rem; -webkit-appearance:none; appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{outline:2px solid var(--accent); outline-offset:0}
+.search button{position:absolute; right:.4rem; top:50%; width:32px; height:32px; margin-top:-16px; border:0; border-radius:50%; background:var(--off); color:#fff; font-size:1.1rem; line-height:1; cursor:pointer}
+#qRes{margin-top:1rem}
+#qCount{margin:0 0 .5rem}
+#qList .wday{grid-template-columns:5.4rem 1fr auto}
+#qList .wday > div:first-child{white-space:nowrap}
+#qList mark{background:color-mix(in srgb, var(--accent) 22%, transparent); color:inherit; border-radius:3px; padding:0 1px}
+
 /* Usluge */
 .slist li button.go{color:var(--accent)}
 .slist li button.muted{color:var(--muted)}
@@ -329,10 +342,12 @@ h1.big{
   <!-- Svi mjeseci -->
   <section id="vMonths">
     <h1 class="big">Raspored</h1>
+    <div id="homeMain">
     <h2 class="sec">Ovaj tjedan</h2>
     <ol class="week" id="week"></ol>
     <h2 class="sec">Kalendar</h2>
     <ul class="months" id="months"></ul>
+    </div>
   </section>
 
   <!-- Jedan mjesec -->
@@ -357,6 +372,20 @@ h1.big{
     </div>
     <ol class="slots" id="slots"></ol>
     <div class="status" id="status" aria-live="polite"></div>
+  </section>
+
+  <section id="vSearch" class="hidden">
+    <h1 class="big">Traži</h1>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" id="q" placeholder="Traži osobu ili uslugu" aria-label="Traži osobu ili uslugu" autocomplete="off" enterkeyhint="search">
+      <button id="qClear" class="hidden" aria-label="Obriši pretragu">×</button>
+    </div>
+    <div id="qRes" class="hidden" aria-live="polite">
+      <p class="sub" id="qCount"></p>
+      <ul class="week" id="qList"></ul>
+    </div>
+    <p class="sub" id="qHint">Upiši ime osobe ili uslugu i vidi sve njene termine od danas.</p>
   </section>
 
   <section id="vVac" class="hidden">
@@ -411,6 +440,10 @@ h1.big{
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
     <span>Raspored</span>
   </button>
+  <button class="tab" id="tabSearch" data-hash="trazi">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <span>Traži</span>
+  </button>
   <button class="tab" id="tabVac" data-hash="godisnji">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
     <span>Godišnji</span>
@@ -423,7 +456,7 @@ h1.big{
 <script>
 (function(){
   // Verzija = datum i vrijeme izrade koda, oblik v.dM.Hm (dan, mjesec . sat, minute)
-  const APP_VERSION = "v.112.1011"; // 1. 12. u 10:11
+  const APP_VERSION = "v.1312.1853"; // 13. 12. u 18:53
   const KEY = "raspored-v1";
   const START = 6, END = 21;
   const DAYS = ["Nedjelja","Ponedjeljak","Utorak","Srijeda","Četvrtak","Petak","Subota"];
@@ -756,11 +789,11 @@ h1.big{
   const fullDate = d => d.getDate()+". "+MON_G[d.getMonth()]+" "+d.getFullYear()+".";
 
   function show(id){
-    ["vMonths","vMonth","vDay","vVac","vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== id));
-    const tab = id === "vVac" ? "tabVac" : id === "vAdmin" ? "tabAdmin" : "tabHome";
-    $("tabPill").style.transform = "translateX(" + (["tabHome","tabVac","tabAdmin"].indexOf(tab) * 100) + "%)";
+    ["vMonths","vMonth","vDay","vSearch","vVac","vAdmin"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+    const tab = id === "vSearch" ? "tabSearch" : id === "vVac" ? "tabVac" : id === "vAdmin" ? "tabAdmin" : "tabHome";
+    $("tabPill").style.transform = "translateX(" + (["tabHome","tabSearch","tabVac","tabAdmin"].indexOf(tab) * 100) + "%)";
     if (id === "vAdmin") $("gearBtn").setAttribute("aria-current", "page"); else $("gearBtn").removeAttribute("aria-current");
-    ["tabHome","tabVac","tabAdmin"].forEach(t => {
+    ["tabHome","tabSearch","tabVac","tabAdmin"].forEach(t => {
       $(t).classList.toggle("active", t === tab);
       if (t === tab) $(t).setAttribute("aria-current", "page"); else $(t).removeAttribute("aria-current");
     });
@@ -768,6 +801,56 @@ h1.big{
   }
 
   /* ---- Svi mjeseci ---- */
+  /* ---- Pretraga osoba / usluga ---- */
+  const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  const escH = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function hilite(text, q){
+    const f = fold(text), i = f.indexOf(q);
+    if (i < 0 || !q) return escH(text);
+    return escH(text.slice(0, i)) + "<mark>" + escH(text.slice(i, i + q.length)) + "</mark>" + escH(text.slice(i + q.length));
+  }
+  function renderSearch(){
+    const raw = $("q").value.trim(), q = fold(raw);
+    $("qClear").classList.toggle("hidden", !raw);
+    $("qRes").classList.toggle("hidden", !q);
+    $("qHint").classList.toggle("hidden", !!q);
+    if (!q) return;
+    const todayS = iso(range().start), hits = [];
+    Object.keys(data.days).sort().forEach(day => {
+      if (day < todayS) return;
+      const ent = data.days[day];
+      Object.keys(ent).map(Number).sort((a, b) => a - b).forEach(h => {
+        const v = typeof ent[h] === "string" ? {t: ent[h], d: 0, m: 0} : ent[h];
+        if (fold(v.t).includes(q) || fold(v.u).includes(q)) hits.push({day, h, v});
+      });
+    });
+    const byDay = {};
+    hits.forEach(x => (byDay[x.day] = byDay[x.day] || []).push(x));
+    $("qCount").textContent = hits.length ? (hits.length % 10 === 1 && hits.length % 100 !== 11 ? hits.length + " termin" : hits.length + " termina") + " od danas" : "Nema termina za „" + raw + "”.";
+    const ul = $("qList"); ul.innerHTML = "";
+    const DSHORT = ["Ned","Pon","Uto","Sri","Čet","Pet","Sub"];
+    Object.keys(byDay).forEach(day => {
+      const d = parse(day);
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.className = "wday" + (day === todayS ? " today" : "");
+      const left = document.createElement("div");
+      left.innerHTML = '<span class="dname">' + DSHORT[d.getDay()] + '</span><span class="dnum">' + d.getDate() + '. ' + (d.getMonth() + 1) + '.</span>';
+      const right = document.createElement("ul");
+      byDay[day].forEach(({h, v}) => {
+        const st = h * 60 + (v.m || 0), x = document.createElement("li");
+        if (v.p) x.className = "p";
+        const tm = pad(Math.floor(st / 60)) + ":" + pad(st % 60) + (v.d ? "–" + pad(Math.floor((st + v.d) / 60) % 24) + ":" + pad((st + v.d) % 60) : "");
+        const txt = (v.t || "").trim().split("\n")[0];
+        x.innerHTML = "<b>" + tm + "</b>" + (v.u ? hilite(v.u, q) + (txt ? " · " : "") : "") + hilite(txt || (v.u ? "" : "Termin"), q);
+        right.append(x);
+      });
+      b.onclick = () => nav("d-" + day);
+      b.setAttribute("aria-label", DAYS[d.getDay()] + ", " + fullDate(d));
+      b.append(left, right); li.append(b); ul.append(li);
+    });
+  }
+
   function renderMonths(){
     const r = range();
     const fmt = m => pad(Math.floor(m/60) % 24)+":"+pad(m%60);
@@ -1329,11 +1412,15 @@ h1.big{
     let m;
     if ((m = h.match(/^#m-(\d{4}-\d{2})$/))) renderMonth(m[1]);
     else if ((m = h.match(/^#d-(\d{4}-\d{2}-\d{2})$/))) renderDay(m[1]);
+    else if (h === "#trazi"){ renderSearch(); document.title = "Traži"; show("vSearch"); }
     else if (h === "#godisnji"){ renderVac(); document.title = "Godišnji odmor"; show("vVac"); }
     else if (h === "#administracija"){ renderSrv(); setSync(syncOk); document.title = "Administracija"; show("vAdmin"); }
     else renderMonths();
   }
   $("toMonths").onclick = () => nav("");
+  $("q").addEventListener("input", renderSearch);
+  $("q").addEventListener("keydown", ev => { if (ev.key === "Enter") $("q").blur(); if (ev.key === "Escape"){ $("q").value = ""; renderSearch(); } });
+  $("qClear").onclick = () => { $("q").value = ""; renderSearch(); $("q").focus(); };
   $("gearBtn").onclick = () => nav("administracija");
   $("netPill").onclick = () => nav("administracija");
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => nav(b.dataset.hash));
